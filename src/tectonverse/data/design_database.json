@@ -1,0 +1,46 @@
+{
+  "database_version": "3.0",
+  "source": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+  "notice": "Hex colors are design approximations derived by visual classification, not exact author vector colors.",
+  "categories": [
+    {"id": "map", "name": "地图与空间分布类", "principle": "低饱和底图；专题层高对比；类别必须形状冗余"},
+    {"id": "section", "name": "剖面与二维机制类", "principle": "深度轴明确；界面层级稳定；过程箭头少而准"},
+    {"id": "stats", "name": "定量统计与实验类", "principle": "坐标优先；颜色克制；误差与模型范围不可省略"},
+    {"id": "simulation", "name": "数值模拟与演化类", "principle": "行固定变量；列固定时间；同变量跨面板同色标"},
+    {"id": "three_d", "name": "三维综合可视化类", "principle": "透明度服务遮挡管理；深度、视角与垂向夸张必须显式"}
+  ],
+  "templates": [
+    {"figure_id": "P01-F01", "category": "map", "role": "区域地图范式", "function": "regional_geology_map", "level": "A", "colors": ["#B8BEC2", "#86B886", "#B86D6D", "#0072B2", "#CC79A7"], "palette": "Okabe–Ito + grayscale DEM", "redundancy": "marker shape, line style, outline, direct label", "forbid": "saturated basemap; color-only station networks"},
+    {"figure_id": "P02-F01", "category": "map", "role": "全球分布+统计验证", "function": "global_distribution_map", "level": "A", "colors": ["#ECECEC", "#B77900", "#CC79A7", "#0072B2", "#5B6570"], "palette": "Okabe–Ito brown-orange/purple-blue", "redundancy": "circle/square, solid/dashed, outline", "forbid": "meaningless point size; saturated world basemap"},
+    {"figure_id": "P01-F03", "category": "section", "role": "多剖面对比范式", "function": "multi_profile_section", "level": "A", "colors": ["#0072B2", "#E69F00", "#009E73", "#CC79A7", "#F3E9A6"], "palette": "Okabe–Ito + gray/yellow bands", "redundancy": "line style, range band, error bar, panel position", "forbid": "same linestyle for seven colored curves; saturated range bands"},
+    {"figure_id": "P02-F04", "category": "section", "role": "机制剖面范式", "function": "mechanism_section", "level": "A", "colors": ["#74A9B0", "#0077A8", "#F06A91", "#7A4FA3", "#F28E2B"], "palette": "cyan-gray domain + deep-blue root + purple/orange process", "redundancy": "boundary, texture, arrow morphology, direct label", "forbid": "one alpha channel for both uncertainty and material state"},
+    {"figure_id": "P02-F02", "category": "stats", "role": "统计证据链范式", "function": "geo_scatter_stats", "level": "A", "colors": ["#145DA0", "#E69F00", "#A9C7E8", "#8C8C8C", "#FFFFFF"], "palette": "blue + orange + gray model", "redundancy": "open/filled, marker shape, log axis, error bar", "forbid": "color-only groups; missing log-axis label"},
+    {"figure_id": "P04-F04", "category": "stats", "role": "极简不确定性范式", "function": "uncertainty_plot", "level": "A+", "colors": ["#111111", "#5F6368", "#B8B8B8", "#FFFFFF", "#5E3C99"], "palette": "black/gray + one accent", "redundancy": "error bar, line style, constraint window, direct label", "forbid": "vivid unique color for every model curve"},
+    {"figure_id": "P05-F01", "category": "simulation", "role": "多物理场时间矩阵", "function": "simulation_grid", "level": "B", "colors": ["#00204C", "#7A7A37", "#FDE737", "#420A68", "#F1605D"], "palette": "cividis / inferno / magma", "redundancy": "fixed grid, vectors, contours, time arrow", "forbid": "jet/rainbow; per-frame autoscaling"},
+    {"figure_id": "P04-F03", "category": "simulation", "role": "多尺度证据链范式", "function": "evolution_evidence_grid", "level": "A", "colors": ["#143D59", "#3B8EA5", "#F2D35E", "#A64B2A", "#D9D9D9"], "palette": "cividis thickness + magma concentration", "redundancy": "stage title, basin edge, mask hatch, homologous coordinates", "forbid": "unexplained white mask; inconsistent range for same variable"},
+    {"figure_id": "P01-F04", "category": "three_d", "role": "三维概念块体范式", "function": "conceptual_3d", "level": "A", "colors": ["#6FA8DC", "#E76F51", "#6C5AA8", "#E9C46A", "#F0F0F0"], "palette": "cold blue–warm orange + violet rift + muted yellow", "redundancy": "volume outline, texture, depth, direct label", "forbid": "lighting as a substitute for scale; unstated exaggeration"},
+    {"figure_id": "P03-F04", "category": "three_d", "role": "三维多源融合范式", "function": "volume_fusion_view", "level": "A", "colors": ["#63B7AF", "#2A6FBB", "#E58B2A", "#D9C84A", "#5B3C88"], "palette": "cyan-gray velocity + blue/orange reservoir + cividis time", "redundancy": "alpha, sphere, point size, depth, arrow, label", "forbid": "shared rainbow for multiple variables; hidden color limits"}
+  ],
+  "variable_rules": [
+    {"id": "C01", "scene": "geological units / sample categories", "property": "categorical", "cmap": "okabe_ito", "redundancy": "shape+texture+outline"},
+    {"id": "C02", "scene": "topography / bathymetry", "property": "sequential", "cmap": "cividis", "redundancy": "contour+hillshade"},
+    {"id": "C03", "scene": "temperature", "property": "sequential", "cmap": "inferno", "redundancy": "isotherm+numeric label"},
+    {"id": "C04", "scene": "velocity / density anomaly", "property": "signed", "center": 0, "cmap": "tectonverse_vik", "redundancy": "zero contour+sign"},
+    {"id": "C05", "scene": "deformation / residual", "property": "signed", "center": 0, "cmap": "tectonverse_vik", "redundancy": "vector+zero line+sign"},
+    {"id": "C06", "scene": "depth / age / time", "property": "ordered", "cmap": "cividis", "redundancy": "size+time/depth axis"},
+    {"id": "C07", "scene": "concentration / melt fraction / thickness", "property": "nonnegative", "cmap": "magma", "redundancy": "contour+numeric ticks"},
+    {"id": "C08", "scene": "uncertainty / confidence", "property": "range/probability", "cmap": "Greys", "redundancy": "errorbar+band+hatch"},
+    {"id": "C09", "scene": "vector field", "property": "direction+magnitude", "cmap": "auto_contrast", "redundancy": "arrow direction+length"},
+    {"id": "C10", "scene": "mineral phase / stratigraphy / stage", "property": "categorical", "cmap": "tol_muted", "redundancy": "abbreviation+texture"},
+    {"id": "C11", "scene": "event density / point cloud", "property": "count/density", "cmap": "viridis", "redundancy": "alpha+size+density contour"},
+    {"id": "C12", "scene": "3-D isosurface / hidden structure", "property": "continuous+occlusion", "cmap": "follow_variable", "alpha_max": 0.45, "redundancy": "slice+outline+depth scale"}
+  ],
+  "blocking_rules": [
+    {"id": "Q01", "message": "palette type must match variable property"},
+    {"id": "Q02", "message": "signed anomaly/residual must state center"},
+    {"id": "Q03", "message": "jet/rainbow are disabled by default"},
+    {"id": "Q07", "message": "critical categories must survive color-vision deficiency"},
+    {"id": "Q17", "message": "critical conclusions must show uncertainty"},
+    {"id": "Q19", "message": "prefer vector output; raster must be at least 300 dpi"}
+  ]
+}

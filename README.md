@@ -1,118 +1,71 @@
 # TectonVerse
 
-面向地质科学的模块化智能计算框架。
+TectonVerse is an AI-native geological data processing and scientific visualization framework.
 
-> 当前状态：总体架构与最小软件骨架设计阶段。仓库中的模块主要用于明确职责和接口，尚不代表相关科研功能已经全部实现。
+## Goal
 
-## 项目目标
+TectonVerse aims to build a unified workflow:
 
-TectonVerse 计划将多源地学数据、数据处理、科学计算、AI 模型、模型解释、科研智能体和科学可视化整合为统一工作流：
+Geoscience Data
+→ TectonData
+→ TectonProcess
+→ TectonVisual
+→ Publication-ready Scientific Figures
 
-```text
-科学问题与多源地学数据
-          ↓
-统一表达与质量控制
-          ↓
-科学计算、训练与推理
-          ↓
-解释、不确定性与定量评估
-          ↓
-地图、剖面、三维结果与科学报告
-```
+## Core Modules
 
-项目受到三个框架的启发：
+### TectonData
 
-| 参考框架 | TectonVerse 借鉴内容 |
-|---|---|
-| earthkit | 组件化架构、统一数据接口、科学计算与可视化工作流 |
-| OmicVerse | 多源数据整合、统一科学数据对象、分析到解释的完整流程 |
-| gReLU | 数据—模型—评估—解释闭环、checkpoint 与统一模型接口 |
+Unified reading and management of geological data.
 
-## 六个核心模块
+Supported formats in v0.1:
 
-| 模块 | 职责 | 标准输出 |
-|---|---|---|
-| `TectonData` | 读取、表达和管理多源地学数据 | `TectonData` |
-| `TectonProcess` | 质量控制、坐标/单位转换、配准和数据划分 | 处理后的数据与质量报告 |
-| `TectonModel` | 科学计算、模型训练、推理和模型管理 | 预测、特征、checkpoint、指标 |
-| `TectonInsight` | 模型解释、不确定性和科学实验 | 解释结果与不确定性 |
-| `TectonAgent` | 科研任务规划、模块调用、检查与记录 | 可执行工作流与证据化报告 |
-| `TectonVisual` | 地图、剖面、三维结果和论文图件 | PNG、PDF、SVG 与绘图配置 |
+- NetCDF
+- HDF5
+- CSV
+- VTK
 
-坐标、单位、元数据、物理约束、不确定性和数据来源是贯穿六个模块的公共标准。
+### TectonProcess
 
-## 输入与输出
+Data selection, slicing, interpolation, coordinate processing and scientific preprocessing.
 
-输入包括两部分：
+### TectonVisual
 
-1. 科研问题，例如“沿 A—A′ 剖面分析 P 波速度异常并叠加地震和主要断层”；
-2. 多源地学数据，例如 NetCDF/Zarr 速度模型、CSV/Parquet 地震目录、GeoJSON/GeoPackage 断层和 GeoTIFF 地形。
+Scientific visualization with publication-oriented styles.
 
-统一结果对象 `TectonResult` 计划保存：
+Initial rendering backend:
 
-- 计算或预测结果；
-- 坐标参考系统与单位；
-- 不确定性；
-- 模型解释与支持证据；
-- 方法、参数和评价指标；
-- 数据、模型来源及工作流记录。
+- PyGMT
 
-## 三层评估方法
+Future backends:
 
-1. **任务模型性能**：Macro-F1、AUROC、AUPRC、MAE、RMSE、R²、Dice、IoU 等；
-2. **地学可靠性**：坐标、单位、物理范围、空间连续性、构造拓扑和独立证据一致性；
-3. **智能体可靠性**：任务识别、数据/工具选择、参数完整性、执行成功率和无证据结论比例。
+- PyVista
+- Matplotlib
 
-详细设计见 [架构文档](docs/architecture.md)。
+## AI Interface
 
-## 首个示范任务（拟定）
+Natural language requests will be converted into a structured TaskSpec.
 
-三维地震层析模型、地震目录和断层数据的构造异常识别与剖面解释。
+Natural Language
+→ TaskSpec
+→ TectonData
+→ TectonProcess
+→ TectonVisual
 
-第一版原型优先跑通：
+## Current Development Stage
 
-```text
-读取数据 → 检查坐标和单位 → 空间配准 → 速度异常计算
-→ 剖面采样 → 标准图件 → 方法与参数记录
-```
+### v0.1
 
-深度学习、多模态融合和科研智能体将在基础数据流程稳定后逐步加入。
+Current focus:
 
-## 软件目录
+- Define TectonData
+- Define TaskSpec
+- Implement NetCDF reader
+- Implement CSV reader
+- Implement HDF5 reader
+- Implement VTK reader
+- Implement data summary
 
-```text
-TectonVerse/
-├── README.md
-├── pyproject.toml
-├── docs/
-│   └── architecture.md
-├── src/tectonverse/
-│   ├── core.py
-│   ├── data/
-│   ├── process/
-│   ├── model/
-│   ├── insight/
-│   ├── agent/
-│   └── visual/
-└── tests/
-```
+## Status
 
-## 开发阶段
-
-- [x] 项目定位与六模块划分
-- [x] 输入、输出和三层评估方法初稿
-- [x] 最小 Python 软件包骨架
-- [ ] 确定 `TectonData` / `TectonResult` 字段规范
-- [ ] 确认首个示范任务及真实数据来源
-- [ ] 实现数据读取、坐标检查和剖面采样原型
-- [ ] 实现模型、解释、智能体与可视化接口
-
-## 安装（开发阶段）
-
-```bash
-python -m pip install -e .
-```
-
-## 许可证
-
-许可证尚待项目组确认。在正式许可证发布前，请勿默认将项目用于商业用途或重新分发。
+TectonVerse is currently under active development.

@@ -8,6 +8,8 @@ from tectonverse.data.readers.csv import (
     read_csv
 )
 
+from tectonverse.data.readers.hdf5 import read_hdf5
+
 
 def read(file_path: str):
 
@@ -32,6 +34,14 @@ def read(file_path: str):
             file_path
         )
 
+    elif extension in [
+        ".h5",
+        ".hdf5"
+    ]:
+
+        return read_hdf5(
+            file_path
+        )
 
     raise ValueError(
         f"Unsupported file format: {extension}"

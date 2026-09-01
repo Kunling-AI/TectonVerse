@@ -8,7 +8,13 @@ from tectonverse.data.readers.csv import (
     read_csv
 )
 
-from tectonverse.data.readers.hdf5 import read_hdf5
+from tectonverse.data.readers.hdf5 import (
+    read_hdf5
+)
+
+from tectonverse.data.readers.vtk import (
+    read_vtk
+)
 
 
 def read(file_path: str):
@@ -34,6 +40,7 @@ def read(file_path: str):
             file_path
         )
 
+
     elif extension in [
         ".h5",
         ".hdf5"
@@ -43,6 +50,20 @@ def read(file_path: str):
             file_path
         )
 
+
+    elif extension in [
+        ".vtk",
+        ".vti",
+        ".vtu"
+    ]:
+
+        return read_vtk(
+            file_path
+        )
+
+
     raise ValueError(
-        f"Unsupported file format: {extension}"
+
+        "Unsupported file format: "
+        f"{extension}"
     )

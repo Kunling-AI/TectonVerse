@@ -1,146 +1,101 @@
-import pygmt
 import tectonverse as tecton
 
-
-# ============================================================
-# 1. Read NetCDF data through TectonData
-# ============================================================
-
-data = tecton.read(
-    "sample_data/sample.nc"
-)
-
-print("Data loaded successfully.")
+from tectonverse.analysis.profiler import profile_data
+from tectonverse.analysis.style_advisor import recommend_palette
 
 
 # ============================================================
-# 2. Select temperature variable
+# 1. Read synthetic NetCDF data
 # ============================================================
 
-temperature = data.data["temperature"]
+data = tecton.read("sample_data/sample.nc")
 
-print(
-    "Variable selected:",
-    temperature.name
-)
+ds = data.data
 
 
 # ============================================================
-# 3. Select the 100 km depth slice
+# 2. Select temperature at 100 km depth
 # ============================================================
 
-temperature_100km = temperature.sel(
-    depth=100
-)
-
-print(
-    "Selected depth:",
-    float(temperature_100km.depth.values),
-    "km"
-)
-
-print(
-    "Grid shape:",
-    temperature_100km.shape
+temperature_100km = (
+    ds["temperature"]
+    .sel(depth=100, method="nearest")
+    .transpose("latitude", "longitude")
 )
 
 
 # ============================================================
-# 4. Define map region
+# 3. Analyze data automatically
 # ============================================================
 
-region = [
-    float(temperature_100km.longitude.min()),
-    float(temperature_100km.longitude.max()),
-    float(temperature_100km.latitude.min()),
-    float(temperature_100km.latitude.max()),
-]
-
-print(
-    "Map region:",
-    region
+profile = profile_data(
+    temperature_100km,
+    variable_name="temperature",
+    unit="K",
 )
 
 
 # ============================================================
-# 5. Create PyGMT figure
+# 4. Recommend scientific palette
 # ============================================================
 
-fig = pygmt.Figure()
-
-
-# ============================================================
-# 6. Create color palette
-# ============================================================
-
-pygmt.makecpt(
-    cmap="batlow",
-    series=[
-        float(temperature_100km.min()),
-        float(temperature_100km.max()),
-    ],
-)
+recommendation = recommend_palette(profile)
 
 
 # ============================================================
-# 7. Plot the temperature grid
+# 5. Print data profile
 # ============================================================
 
-fig.grdimage(
+print("\n=== Data Profile ===")
+
+for key, value in profile.items():
+    print(f"{key}: {value}")
+
+
+# ============================================================
+# 6. Print scientific style recommendation
+# ============================================================
+
+print("\n=== Style Recommendation ===")
+
+print("Palette type:", recommendation["palette_type"])
+print("Candidates:", recommendation["candidates"])
+print("Reason:", recommendation["reason"])
+
+
+# ============================================================
+# 7. Existing PyGMT plotting workflow
+# ============================================================
+#
+# 这里先继续使用你原来的 CPT 文件。
+# 当前这一阶段的重点是：
+#
+# temperature
+#     ↓
+# DataProfiler
+#     ↓
+# PaletteAdvisor
+#     ↓
+# Scientific recommendation
+#     ↓
+# PyGMT
+#
+# 下一步再让 recommendation 自动控制 CPT。
+# ============================================================
+
+
+CPT_PATH = "outputs/temperature.cpt"
+OUTPUT_PATH = "outputs/temperature_map.png"
+
+
+tecton.plot_map(
     grid=temperature_100km,
-    region=region,
-    projection="M14c",
-    cmap=True,
-    frame=[
-        "xaf5",
-        "yaf5",
-        '+t"Temperature at 100 km Depth"',
-    ],
+    cmap=CPT_PATH,
+    output_path=OUTPUT_PATH,
+    title="Temperature at 100 km Depth",
+    colorbar_label="Temperature (K)",
 )
 
 
-# ============================================================
-# 8. Add coastline
-# ============================================================
-
-fig.coast(
-    shorelines="0.8p,black",
-)
-
-
-# ============================================================
-# 9. Add colorbar
-# ============================================================
-
-fig.colorbar(
-    frame=[
-        "af",
-        'x+l"Temperature"',
-        'y+l"K"',
-    ]
-)
-
-
-# ============================================================
-# 10. Save figure
-# ============================================================
-
-output_path = (
-    "outputs/"
-    "first_temperature_map.png"
-)
-
-fig.savefig(
-    output_path,
-    dpi=300
-)
-
-print()
-print(
-    "Figure created successfully!"
-)
-
-print(
-    "Saved to:",
-    output_path
-)
+print("\n=== Figure Output ===")
+print(f"Saved to: {OUTPUT_PATH}")

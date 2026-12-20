@@ -23,8 +23,8 @@ def test_read_netcdf():
     assert "depth" in data.coordinates
 
     # 检查维度
-    assert data.dimensions["longitude"] == 30
-    assert data.dimensions["latitude"] == 20
+    assert data.dimensions["longitude"] == 121
+    assert data.dimensions["latitude"] == 121
     assert data.dimensions["depth"] == 5
 
     # 检查单位

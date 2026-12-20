@@ -1,22 +1,22 @@
+# TaskSpec
+
+The planner translates a request into a JSON object. A representative map task:
+
+```json
 {
-    "data": {
-        "file": "velocity.nc",
-        "variable": "vp"
-    },
-
-    "process": {
-        "region": [100, 135, 20, 50],
-        "depth": 100
-    },
-
-    "visual": {
-        "plot_type": "map",
-        "style": "CNS",
-        "backend": "pygmt"
-    },
-
-    "output": {
-        "format": "png",
-        "dpi": 300
-    }
+  "plot_type": "map",
+  "variable": "velocity",
+  "depth_km": 100,
+  "focus": "low_values",
+  "style": "cns_like",
+  "palette_preference": "auto"
 }
+```
+
+The workflow resolves the requested variable and available depth/time against
+the actual dataset. Interface selections can explicitly override parsed choices.
+The current application implements maps, even though the planner prompt lists
+future plot vocabulary. Display styling does not establish scientific validity.
+See `src/tectonverse/ai/planner.py` and `workflows/visualization_workflow.py` for
+the executable schema handling. Rendering revisions use the separate allowlist
+in `workflows/figure_revision_schema.py`.

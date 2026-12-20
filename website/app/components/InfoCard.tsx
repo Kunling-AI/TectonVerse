@@ -1,0 +1,2 @@
+"use client"; import {motion} from "framer-motion"; import type {LucideIcon} from "lucide-react";
+export function InfoCard({icon:Icon,title,text,meta,index=0}:{icon:LucideIcon,title:string,text:string,meta?:React.ReactNode,index?:number}){return <motion.article className="info-card" initial={{opacity:0,y:14}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{delay:index*.06}}><div className="icon-box"><Icon size={22}/></div><h3>{title}</h3><p>{text}</p>{meta&&<div className="meta">{meta}</div>}</motion.article>}

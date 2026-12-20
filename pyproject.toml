@@ -4,15 +4,45 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tectonverse"
-version = "0.0.1"
-description = "A modular AI-native framework for geological research workflows"
+version = "0.1.0"
+description = "AI-assisted, traceable scientific visualization of geoscience NetCDF grids"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 authors = [{ name = "TectonVerse contributors" }]
-dependencies = []
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "xarray>=2024.6",
+    "netCDF4>=1.6.5",
+    "matplotlib>=3.8",
+    "cmcrameri>=1.8",
+]
+
+[project.urls]
+Homepage = "https://tectonverse.netlify.app/"
+Repository = "https://github.com/Kunling-AI/TectonVerse"
+Issues = "https://github.com/Kunling-AI/TectonVerse/issues"
+
+[project.optional-dependencies]
+app = [
+    "openai>=1.40",
+    "pygmt>=0.13",
+    "streamlit>=1.40",
+]
+
+legacy-io = ["h5py>=3.10", "pyvista>=0.43"]
+dev = ["pytest>=8", "build>=1.2", "openpyxl>=3.1"]
+
+palette-import = [
+    "openpyxl",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"tectonverse.visual.palette" = ["data/*.json", "data/*.json.gz", "data/licenses/**/*.yaml"]
+"tectonverse.visual" = ["styles/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

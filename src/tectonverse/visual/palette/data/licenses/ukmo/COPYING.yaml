@@ -1,0 +1,17 @@
+---
+copying:
+  author:
+  - href: https://www.metoffice.gov.uk/
+    name: UK Met Office
+  licence:
+    informal: Crown Copyright, released under UK Open Government Licence for Public
+      Sector Information v1.0
+    year:
+    - 2011
+    text:
+      href: https://www.nationalarchives.gov.uk/doc/open-government-licence/
+  src:
+    format: Images
+    link:
+    - href: https://wow.metoffice.gov.uk/home
+      content: Weather Observation Website

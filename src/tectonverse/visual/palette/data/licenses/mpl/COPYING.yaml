@@ -1,0 +1,20 @@
+---
+copying:
+  author:
+  - href: https://vorpus.org/index.html
+    name: Nathaniel J. Smith
+  - href: https://bids.berkeley.edu/people/st%C3%A9fan-van-der-walt
+    name: Stefan van der Walt
+  - href: https://www.soest.hawaii.edu/oceanography/faculty/firing.html
+    name: Eric Firing
+  licence:
+    informal: CC0 with attribution requested
+    year:
+    - 2016
+    text:
+      href: https://creativecommons.org/publicdomain/zero/1.0/
+  src:
+    format: RGB triples in Python code
+    link:
+    - href: https://github.com/BIDS/colormap/blob/master/colormaps.py
+      content: Python source

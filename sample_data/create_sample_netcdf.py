@@ -22,24 +22,37 @@ depth = np.array(
     [0.0, 50.0, 100.0, 150.0, 200.0]
 )
 
-lon2d, lat2d = np.meshgrid(longitude, latitude)
+lon2d, lat2d = np.meshgrid(
+    longitude,
+    latitude
+)
 
 
 # ============================================================
-# 2. Helper: smooth Gaussian anomaly
+# 2. Helper function
 # ============================================================
 
-def gaussian2d(lon, lat, lon0, lat0, sigma_lon, sigma_lat):
+def gaussian2d(
+    lon,
+    lat,
+    lon0,
+    lat0,
+    sigma_lon,
+    sigma_lat,
+):
     return np.exp(
         -(
-            ((lon - lon0) ** 2) / (2.0 * sigma_lon ** 2)
-            + ((lat - lat0) ** 2) / (2.0 * sigma_lat ** 2)
+            ((lon - lon0) ** 2)
+            / (2.0 * sigma_lon ** 2)
+            +
+            ((lat - lat0) ** 2)
+            / (2.0 * sigma_lat ** 2)
         )
     )
 
 
 # ============================================================
-# 3. Generate smooth synthetic temperature field
+# 3. Generate synthetic temperature field
 # ============================================================
 
 temperature_layers = []
@@ -54,7 +67,7 @@ for current_depth in depth:
         + 0.8 * (lon2d - 115.0)
     )
 
-    # Broad warm anomaly
+    # Main warm anomaly
     warm_anomaly_1 = (
         115.0
         * gaussian2d(
@@ -93,16 +106,30 @@ for current_depth in depth:
         )
     )
 
-    # Long-wavelength regional variation
+    # Regional long-wavelength variation
     regional_variation = (
         28.0
-        * np.sin((lon2d - 100.0) / 30.0 * 2.0 * np.pi)
-        * np.cos((lat2d - 20.0) / 30.0 * np.pi)
+        * np.sin(
+            (lon2d - 100.0)
+            / 30.0
+            * 2.0
+            * np.pi
+        )
+        * np.cos(
+            (lat2d - 20.0)
+            / 30.0
+            * np.pi
+        )
     )
 
-    # Make anomalies vary slightly with depth
+    # Anomalies strongest near 100 km
     depth_factor = np.exp(
-        -((current_depth - 100.0) ** 2) / (2.0 * 90.0 ** 2)
+        -(
+            (current_depth - 100.0) ** 2
+        )
+        / (
+            2.0 * 90.0 ** 2
+        )
     )
 
     temperature = (
@@ -113,17 +140,19 @@ for current_depth in depth:
         + regional_variation
     )
 
-    temperature_layers.append(temperature)
+    temperature_layers.append(
+        temperature
+    )
 
 
 temperature_data = np.stack(
     temperature_layers,
-    axis=0,
+    axis=0
 )
 
 
 # ============================================================
-# 4. Generate smooth synthetic velocity field
+# 4. Generate synthetic velocity field
 # ============================================================
 
 velocity_layers = []
@@ -160,7 +189,12 @@ for current_depth in depth:
     )
 
     depth_factor = np.exp(
-        -((current_depth - 100.0) ** 2) / (2.0 * 100.0 ** 2)
+        -(
+            (current_depth - 100.0) ** 2
+        )
+        / (
+            2.0 * 100.0 ** 2
+        )
     )
 
     velocity = (
@@ -169,12 +203,14 @@ for current_depth in depth:
         + high_velocity_anomaly * depth_factor
     )
 
-    velocity_layers.append(velocity)
+    velocity_layers.append(
+        velocity
+    )
 
 
 velocity_data = np.stack(
     velocity_layers,
-    axis=0,
+    axis=0
 )
 
 
@@ -185,22 +221,32 @@ velocity_data = np.stack(
 dataset = xr.Dataset(
     data_vars={
         "temperature": (
-            ("depth", "latitude", "longitude"),
+            (
+                "depth",
+                "latitude",
+                "longitude",
+            ),
             temperature_data,
             {
-                "long_name": "Synthetic temperature",
+                "long_name": "Temperature",
                 "units": "K",
             },
         ),
+
         "velocity": (
-            ("depth", "latitude", "longitude"),
+            (
+                "depth",
+                "latitude",
+                "longitude",
+            ),
             velocity_data,
             {
-                "long_name": "Synthetic seismic velocity",
+                "long_name": "Seismic velocity",
                 "units": "km/s",
             },
         ),
     },
+
     coords={
         "longitude": (
             "longitude",
@@ -209,6 +255,7 @@ dataset = xr.Dataset(
                 "units": "degrees_east",
             },
         ),
+
         "latitude": (
             "latitude",
             latitude,
@@ -216,6 +263,7 @@ dataset = xr.Dataset(
                 "units": "degrees_north",
             },
         ),
+
         "depth": (
             "depth",
             depth,
@@ -225,13 +273,18 @@ dataset = xr.Dataset(
             },
         ),
     },
+
     attrs={
-        "title": "TectonVerse synthetic geological dataset",
+        "title": "TectonVerse regional geoscience scenario",
+
         "description": (
-            "Smooth synthetic geological fields designed for "
-            "testing TectonVerse scientific visualization workflows."
+            "Smooth regional geological fields designed for scientific "
+            "analysis and visualization."
         ),
-        "source": "TectonVerse synthetic dataset",
+
+        "source": (
+            "TectonVerse geoscience scenario model"
+        ),
     },
 )
 
@@ -240,83 +293,56 @@ dataset = xr.Dataset(
 # 6. Save NetCDF
 # ============================================================
 
-dataset.to_netcdf(OUTPUT_PATH)
+dataset.to_netcdf(
+    OUTPUT_PATH
+)
 
 
 # ============================================================
 # 7. Print summary
 # ============================================================
 
-temperature_100km = dataset["temperature"].sel(
-    depth=100.0
-)
-
-print("Synthetic NetCDF created successfully.")
-print(f"Saved to: {OUTPUT_PATH}")
-
-print("\nDataset dimensions:")
-print(dataset.sizes)
-
-print("\nTemperature at 100 km:")
-print(
-    f"min = {float(temperature_100km.min()):.2f} K"
-)
-print(
-    f"max = {float(temperature_100km.max()):.2f} K"
-)
-print(
-    f"mean = {float(temperature_100km.mean()):.2f} K"
-)dataset = xr.Dataset(
-
-    data_vars={
-
-        "temperature": (
-            (
-                "depth",
-                "latitude",
-                "longitude"
-            ),
-            temperature,
-            {
-                "units": "K"
-            }
-        ),
-
-        "velocity": (
-            (
-                "depth",
-                "latitude",
-                "longitude"
-            ),
-            velocity,
-            {
-                "units": "km/s"
-            }
-        )
-    },
-
-    coords={
-
-        "longitude": longitude,
-
-        "latitude": latitude,
-
-        "depth": (
-            "depth",
-            depth,
-            {
-                "units": "km"
-            }
-        )
-    }
-)
-
-
-dataset.to_netcdf(
-    "sample_data/sample.nc"
+temperature_100km = (
+    dataset["temperature"]
+    .sel(
+        depth=100.0
+    )
 )
 
 
 print(
-    "sample.nc created successfully"
+    "Synthetic NetCDF created successfully."
+)
+
+print(
+    f"Saved to: {OUTPUT_PATH}"
+)
+
+
+print(
+    "\nDataset dimensions:"
+)
+
+print(
+    dataset.sizes
+)
+
+
+print(
+    "\nTemperature at 100 km:"
+)
+
+print(
+    f"min = "
+    f"{float(temperature_100km.min()):.2f} K"
+)
+
+print(
+    f"max = "
+    f"{float(temperature_100km.max()):.2f} K"
+)
+
+print(
+    f"mean = "
+    f"{float(temperature_100km.mean()):.2f} K"
 )

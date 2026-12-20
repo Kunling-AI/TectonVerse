@@ -1,0 +1,30 @@
+{
+  "algorithm": "sha256",
+  "files": [
+    {
+      "file": "01_NOAA_NW_Pacific_temperature_2023-06-15.nc",
+      "sha256": "6fc9aa1c3e90a90de042defab9f88c8067ff1bc66d0142cdc644bc97336ff73d",
+      "bytes": 45026
+    },
+    {
+      "file": "02_NOAA_NW_Pacific_temperature_anomaly_2023-06-15.nc",
+      "sha256": "f436ea6c6f473c897d50ee031e630046e254df07a079054385111be90cb4c3b0",
+      "bytes": 49911
+    },
+    {
+      "file": "03_EarthScope_FWEA18_East_Asia_Vsv_100km.nc",
+      "sha256": "4909035ed19bac5f44ad9f7224262f37155680f20fcba512a7dfc32b77421be4",
+      "bytes": 61174
+    },
+    {
+      "file": "04_EarthScope_ASIA2024_Asia_dVs_110km.nc",
+      "sha256": "7ae8f71e74822c50c92a6ea0f72f933d1a18544251910b8ceafa6ca6b274e6f7",
+      "bytes": 69976
+    },
+    {
+      "file": "05_NOAA_Japan_hotspot_temperature_anomaly_2023-06-15.nc",
+      "sha256": "5184886dce0383123228e523efb0b4d540fdc09d0346b2c1177677418ea47936",
+      "bytes": 32046
+    }
+  ]
+}

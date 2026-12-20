@@ -1,0 +1,13 @@
+name: tectonverse-dev
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - gmt=6.7
+  - gshhg-gmt
+  - dcw-gmt
+  - ghostscript
+  - pip
+  - pip:
+      - -e .[app,legacy-io,dev]

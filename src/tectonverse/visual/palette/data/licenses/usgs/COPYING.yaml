@@ -1,0 +1,14 @@
+---
+copying:
+  author:
+  - href: https://www.usgs.gov/
+    name: U.S. Geological Survey
+  - name: R. Langford
+  licence:
+    informal: Creative Commons Attribution-NonCommercial 3.0 unported
+    year:
+    - 2021
+    text:
+      href: https://creativecommons.org/licenses/by-nc/3.0/
+  src:
+    format: QGIS file

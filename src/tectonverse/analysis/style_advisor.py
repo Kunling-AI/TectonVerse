@@ -57,4 +57,17 @@ def recommend_palette(profile):
         "palette_type": palette_type,
         "candidates": candidates,
         "reason": reason,
+        "data_basis": {
+            "variable": profile.get("variable"),
+            "data_kind": data_kind,
+            "crosses_zero": crosses_zero,
+            "min": profile.get("min"),
+            "max": profile.get("max"),
+            "unique_count": profile.get("unique_count"),
+        },
+        "educational_note": (
+            "Sequential palettes encode an ordered low-to-high progression; "
+            "diverging palettes emphasize departures around a meaningful center; "
+            "categorical palettes distinguish discrete classes."
+        ),
     }

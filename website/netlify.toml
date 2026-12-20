@@ -1,0 +1,8 @@
+[build]
+  command = "npm run build && npm run export:netlify"
+  publish = "netlify-dist"
+
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

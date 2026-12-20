@@ -1,0 +1,142 @@
+{
+  "python": "3.12.14",
+  "versions": {
+    "tectonverse": "0.1.0",
+    "numpy": "2.5.3",
+    "xarray": "2026.7.0",
+    "pygmt": "0.19.0",
+    "cmcrameri": "1.10"
+  },
+  "cases": [
+    {
+      "case": "noaa_sst",
+      "source": "https://www.ncei.noaa.gov/data/sea-surface-temperature-optimum-interpolation/v2.1/access/avhrr/202306/oisst-avhrr-v02r01.20230615.nc",
+      "file": "01_NOAA_NW_Pacific_temperature_2023-06-15.nc",
+      "data_sha256": "6fc9aa1c3e90a90de042defab9f88c8067ff1bc66d0142cdc644bc97336ff73d",
+      "variable": "temperature",
+      "focus": "high_temperature_anomaly",
+      "selection": {
+        "depth_km": 0.0
+      },
+      "unit": "degC",
+      "analysis_shape": [
+        100,
+        140
+      ],
+      "finite_count": 11470,
+      "input_unchanged": true,
+      "shared_mapping_verified": true,
+      "shared_rendering_verified": true,
+      "palette_ids": [
+        "cptcity_cmocean_thermal",
+        "cptcity_cmocean_solar",
+        "cptcity_fc_navia"
+      ],
+      "manifest": "noaa_sst/candidate_manifest.json"
+    },
+    {
+      "case": "noaa_anomaly",
+      "source": "https://www.ncei.noaa.gov/data/sea-surface-temperature-optimum-interpolation/v2.1/access/avhrr/202306/oisst-avhrr-v02r01.20230615.nc",
+      "file": "02_NOAA_NW_Pacific_temperature_anomaly_2023-06-15.nc",
+      "data_sha256": "f436ea6c6f473c897d50ee031e630046e254df07a079054385111be90cb4c3b0",
+      "variable": "temperature_anomaly",
+      "focus": "both_anomalies",
+      "selection": {
+        "depth_km": 0.0
+      },
+      "unit": "degC",
+      "analysis_shape": [
+        100,
+        140
+      ],
+      "finite_count": 11470,
+      "input_unchanged": true,
+      "shared_mapping_verified": true,
+      "shared_rendering_verified": true,
+      "palette_ids": [
+        "vik",
+        "cork",
+        "cns_c04_anchors"
+      ],
+      "manifest": "noaa_anomaly/candidate_manifest.json"
+    },
+    {
+      "case": "noaa_japan",
+      "source": "https://www.ncei.noaa.gov/data/sea-surface-temperature-optimum-interpolation/v2.1/access/avhrr/202306/oisst-avhrr-v02r01.20230615.nc",
+      "file": "05_NOAA_Japan_hotspot_temperature_anomaly_2023-06-15.nc",
+      "data_sha256": "5184886dce0383123228e523efb0b4d540fdc09d0346b2c1177677418ea47936",
+      "variable": "temperature_anomaly",
+      "focus": "high_temperature_anomaly",
+      "selection": {
+        "depth_km": 0.0
+      },
+      "unit": "degC",
+      "analysis_shape": [
+        60,
+        80
+      ],
+      "finite_count": 4276,
+      "input_unchanged": true,
+      "shared_mapping_verified": true,
+      "shared_rendering_verified": true,
+      "palette_ids": [
+        "vik",
+        "cork",
+        "cns_c04_anchors"
+      ],
+      "manifest": "noaa_japan/candidate_manifest.json"
+    },
+    {
+      "case": "earthscope_vsv",
+      "source": "https://data.earthscope.org/archive/seismology/products/emc/netcdf/FWEA18_kmps.r0.0-n4c.nc",
+      "file": "03_EarthScope_FWEA18_East_Asia_Vsv_100km.nc",
+      "data_sha256": "4909035ed19bac5f44ad9f7224262f37155680f20fcba512a7dfc32b77421be4",
+      "variable": "velocity",
+      "focus": "low_values",
+      "selection": {
+        "depth_km": 100.0
+      },
+      "unit": "km/s",
+      "analysis_shape": [
+        121,
+        141
+      ],
+      "finite_count": 17061,
+      "input_unchanged": true,
+      "shared_mapping_verified": true,
+      "shared_rendering_verified": true,
+      "palette_ids": [
+        "cptcity_cmocean_tempo",
+        "cptcity_cmocean_speed",
+        "viridis"
+      ],
+      "manifest": "earthscope_vsv/candidate_manifest.json"
+    },
+    {
+      "case": "earthscope_dvs",
+      "source": "https://data.earthscope.org/archive/seismology/products/emc/netcdf/ASIA2024.r0.0-n4c.nc",
+      "file": "04_EarthScope_ASIA2024_Asia_dVs_110km.nc",
+      "data_sha256": "7ae8f71e74822c50c92a6ea0f72f933d1a18544251910b8ceafa6ca6b274e6f7",
+      "variable": "velocity_anomaly",
+      "focus": "both_anomalies",
+      "selection": {
+        "depth_km": 110.0
+      },
+      "unit": "%",
+      "analysis_shape": [
+        61,
+        111
+      ],
+      "finite_count": 6771,
+      "input_unchanged": true,
+      "shared_mapping_verified": true,
+      "shared_rendering_verified": true,
+      "palette_ids": [
+        "vik",
+        "cork",
+        "cns_c04_anchors"
+      ],
+      "manifest": "earthscope_dvs/candidate_manifest.json"
+    }
+  ]
+}

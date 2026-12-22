@@ -1,0 +1,18 @@
+---
+copying:
+  author:
+  - href: https://www.fabiocrameri.ch/
+    name: Fabio Crameri
+  licence:
+    informal: MIT
+    year:
+    - 2023
+    text:
+      href: https://choosealicense.com/licenses/mit/
+  src:
+    format: GMT cpt
+    link:
+    - href: https://www.fabiocrameri.ch/colourmaps/
+      content: The Scientific Colour Maps package
+    remark:
+    - Files extracted from version 8.0.1 of the package

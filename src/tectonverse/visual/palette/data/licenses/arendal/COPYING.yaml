@@ -1,0 +1,24 @@
+---
+copying:
+  author:
+  - href: https://www.grida.no/resources?media=Graphic
+    name: GRID-Arendal
+  licence:
+    informal: Attribution and linkback requested
+    year:
+    - 2014
+    text: |-
+      Using this graphic and referring to it is encouraged, and please use
+      it in presentations, web pages, newspapers, blogs and reports.
+
+      For any form of publication, please include the link to this page and
+      give the cartographer/designer credit.
+  src:
+    format: PNG images
+    link:
+    - href: https://www.grida.no/resources/5919
+      content: Temperature
+    - href: https://www.grida.no/resources/7239
+      content: Arctic bathymetry
+    - href: https://www.grida.no/resources/5216
+      content: Zimbabwe

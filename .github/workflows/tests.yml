@@ -1,0 +1,59 @@
+name: Tests and packaging
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  scientific-workflow:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}
+    env:
+      GMT_USERDIR: ${{ github.workspace }}/.gmt
+      MPLCONFIGDIR: ${{ github.workspace }}/.matplotlib
+      PYVISTA_OFF_SCREEN: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: latest
+          environment-file: environment-dev.yml
+          activate-environment: tectonverse-dev
+      - name: Run tests without API credentials
+        run: |
+          mkdir -p "$GMT_USERDIR" "$MPLCONFIGDIR"
+          python -m pytest -q --junitxml=test-results.xml
+      - name: Build distributions and verify installed registry
+        run: |
+          python -m build
+          python -m pip install --no-deps --target /tmp/tectonverse-wheel dist/*.whl
+          cd /tmp
+          PYTHONPATH=/tmp/tectonverse-wheel python -c 'from tectonverse.visual.palette import PaletteRegistry; assert len(PaletteRegistry()) == 102'
+      - name: Upload verification records
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-records
+          path: |
+            test-results.xml
+            dist/
+  website:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: website
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - run: npm ci --no-fund
+      - run: npm run build
+      - run: npm run export:netlify
+      - run: node --test tests/rendered-html.test.mjs

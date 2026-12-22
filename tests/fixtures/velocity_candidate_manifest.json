@@ -1,0 +1,819 @@
+{
+  "schema_version": "0.3",
+  "profile": {
+    "variable": "velocity",
+    "unit": "km/s",
+    "data_kind": "continuous",
+    "min": 7.201736394271731,
+    "max": 7.992715479541617,
+    "mean": 7.626699891226049,
+    "std": 0.12710458151206952,
+    "crosses_zero": false,
+    "unique_count": 14641,
+    "variable_name": "velocity",
+    "variable_type": "continuous",
+    "continuous": true,
+    "categorical": false
+  },
+  "focus": "high_values",
+  "anomaly_summary": {
+    "has_high_anomaly": true,
+    "has_low_anomaly": true,
+    "high_spatially_coherent": true,
+    "low_spatially_coherent": true,
+    "high_region_count": 1,
+    "low_region_count": 1,
+    "coherent_high_region_count": 1,
+    "coherent_low_region_count": 1,
+    "largest_high_region_cells": 1275,
+    "largest_low_region_cells": 2073,
+    "strongest_high_value": 7.992715479541617,
+    "strongest_low_value": 7.201736394271731,
+    "anomaly_ratio": 0.22867290485622566
+  },
+  "anomaly_result": {
+    "method": "MAD-based modified z-score",
+    "detection_info": {
+      "method": "MAD-based modified z-score",
+      "median": 7.646909216792635,
+      "mad": 0.02459243968557079,
+      "modified_z_threshold": 3.5,
+      "iqr_multiplier": null,
+      "low_threshold": null,
+      "high_threshold": null
+    },
+    "valid_count": 14641,
+    "high_point_count": 1275,
+    "low_point_count": 2073,
+    "anomaly_point_count": 3348,
+    "anomaly_ratio": 0.22867290485622566,
+    "high_region_count": 1,
+    "low_region_count": 1,
+    "high_regions": [
+      {
+        "type": "high",
+        "n_cells": 1275,
+        "center_latitude": 43.404117647058825,
+        "center_longitude": 107.6521568627451,
+        "latitude_min": 38.75,
+        "latitude_max": 48.0,
+        "longitude_min": 102.5,
+        "longitude_max": 113.25,
+        "value_min": 7.774601248964925,
+        "value_max": 7.992715479541617,
+        "value_mean": 7.86747544963838,
+        "peak_value": 7.992715479541617,
+        "peak_latitude": 43.25,
+        "peak_longitude": 108.0,
+        "spatial_pattern": "localized continuous anomaly",
+        "region_id": "H1"
+      }
+    ],
+    "low_regions": [
+      {
+        "type": "low",
+        "n_cells": 2073,
+        "center_latitude": 33.67715870718765,
+        "center_longitude": 116.27182826821033,
+        "latitude_min": 27.75,
+        "latitude_max": 39.75,
+        "longitude_min": 109.25,
+        "longitude_max": 123.0,
+        "value_min": 7.201736394271731,
+        "value_max": 7.519156050887071,
+        "value_mean": 7.389535848114354,
+        "peak_value": 7.201736394271731,
+        "peak_latitude": 34.0,
+        "peak_longitude": 116.0,
+        "spatial_pattern": "localized continuous anomaly",
+        "region_id": "L1"
+      }
+    ]
+  },
+  "palette_quality_control": {
+    "schema_version": "0.2",
+    "candidate_pool_size": 12,
+    "quality_pass_count": 11,
+    "quality_reject_count": 1,
+    "similarity_threshold": 0.5,
+    "quality_weight": 0.45,
+    "diversity_penalty": 32.0,
+    "selected_palette_ids": [
+      "viridis",
+      "cptcity_cmocean_solar",
+      "batlow"
+    ],
+    "rejected": [
+      {
+        "palette_id": "paper_p04_f03_v01",
+        "stage": "quality_gate",
+        "reasons": [
+          "Sequential palette has strongly non-monotonic lightness."
+        ]
+      },
+      {
+        "palette_id": "cividis",
+        "stage": "diversity_gate",
+        "similarity": 0.5533,
+        "nearest_palette_id": "viridis",
+        "reason": "Perceptual similarity 0.553 exceeds threshold 0.500."
+      }
+    ],
+    "quality_evaluations": {
+      "batlow": {
+        "palette_id": "batlow",
+        "score": 95.635,
+        "metrics": {
+          "lightness_min": 12.159,
+          "lightness_max": 87.252,
+          "lightness_span": 75.093,
+          "lightness_monotonicity": 1.0,
+          "dark_fraction": 0.0,
+          "near_white_fraction": 0.0,
+          "step_smoothness": 0.902,
+          "endpoint_delta_e": 78.964,
+          "focus_alignment": 0.951
+        },
+        "warnings": [],
+        "blocking_issues": []
+      },
+      "cividis": {
+        "palette_id": "cividis",
+        "score": 96.557,
+        "metrics": {
+          "lightness_min": 13.919,
+          "lightness_max": 91.228,
+          "lightness_span": 77.309,
+          "lightness_monotonicity": 1.0,
+          "dark_fraction": 0.0,
+          "near_white_fraction": 0.0,
+          "step_smoothness": 0.836,
+          "endpoint_delta_e": 136.464,
+          "focus_alignment": 0.973
+        },
+        "warnings": [],
+        "blocking_issues": []
+      },
+      "inferno": {
+        "palette_id": "inferno",
+        "score": 86.818,
+        "metrics": {
+          "lightness_min": 0.115,
+          "lightness_max": 97.895,
+          "lightness_span": 97.78,
+          "lightness_monotonicity": 1.0,
+          "dark_fraction": 0.156,
+          "near_white_fraction": 0.016,
+          "step_smoothness": 0.822,
+          "endpoint_delta_e": 108.24,
+          "focus_alignment": 1.0
+        },
+        "warnings": [
+          "More than 12% of the scale is near-black on a white map background.",
+          "The low endpoint is effectively black and may dominate large background areas."
+        ],
+        "blocking_issues": []
+      },
+      "magma": {
+        "palette_id": "magma",
+        "score": 86.799,
+        "metrics": {
+          "lightness_min": 0.115,
+          "lightness_max": 97.85,
+          "lightness_span": 97.735,
+          "lightness_monotonicity": 1.0,
+          "dark_fraction": 0.156,
+          "near_white_fraction": 0.016,
+          "step_smoothness": 0.82,
+          "endpoint_delta_e": 102.999,
+          "focus_alignment": 1.0
+        },
+        "warnings": [
+          "More than 12% of the scale is near-black on a white map background.",
+          "The low endpoint is effectively black and may dominate large background areas."
+        ],
+        "blocking_issues": []
+      },
+      "viridis": {
+        "palette_id": "viridis",
+        "score": 96.845,
+        "metrics": {
+          "lightness_min": 14.95,
+          "lightness_max": 90.899,
+          "lightness_span": 75.949,
+          "lightness_monotonicity": 1.0,
+          "dark_fraction": 0.0,
+          "near_white_fraction": 0.0,
+          "step_smoothness": 0.865,
+          "endpoint_delta_e": 148.969,
+          "focus_alignment": 0.959
+        },
+        "warnings": [],
+        "blocking_issues": []
+      },
+      "paper_p04_f03_v01": {
+        "palette_id": "paper_p04_f03_v01",
+        "score": 79.675,
+        "metrics": {
+          "lightness_min": 24.344,
+          "lightness_max": 86.695,
+          "lightness_span": 62.351,
+          "lightness_monotonicity": 0.746,
+          "dark_fraction": 0.0,
+          "near_white_fraction": 0.0,
+          "step_smoothness": 0.787,
+          "endpoint_delta_e": 65.845,
+          "focus_alignment": 0.824
+        },
+        "warnings": [],
+        "blocking_issues": [
+          "Sequential palette has strongly non-monotonic lightness."
+        ]
+      },
+      "cptcity_cmocean_haline": {
+        "palette_id": "cptcity_cmocean_haline",
+        "score": 95.993,
+        "metrics": {
+          "lightness_min": 16.641,
+          "lightness_max": 93.862,
+          "lightness_span": 77.221,
+          "lightness_monotonicity": 1.0,
+          "dark_fraction": 0.0,
+          "near_white_fraction": 0.0,
+          "step_smoothness": 0.805,
+          "endpoint_delta_e": 124.047,
+          "focus_alignment": 0.972
+        },
+        "warnings": [],
+        "blocking_issues": []
+      },
+      "cptcity_cmocean_solar": {
+        "palette_id": "cptcity_cmocean_solar",
+        "score": 98.191,
+        "metrics": {
+          "lightness_min": 11.066,
+          "lightness_max": 94.639,
+          "lightness_span": 83.573,
+          "lightness_monotonicity": 1.0,
+          "dark_fraction": 0.016,
+          "near_white_fraction": 0.0,
+          "step_smoothness": 0.915,
+          "endpoint_delta_e": 120.395,
+          "focus_alignment": 1.0
+        },
+        "warnings": [],
+        "blocking_issues": []
+      },
+      "cptcity_cmocean_speed": {
+        "palette_id": "cptcity_cmocean_speed",
+        "score": 79.864,
+        "metrics": {
+          "lightness_min": 12.164,
+          "lightness_max": 98.4,
+          "lightness_span": 86.236,
+          "lightness_monotonicity": 1.0,
+          "dark_fraction": 0.0,
+          "near_white_fraction": 0.016,
+          "step_smoothness": 0.912,
+          "endpoint_delta_e": 87.439,
+          "focus_alignment": 0.0
+        },
+        "warnings": [
+          "Palette direction weakly supports high-focus emphasis."
+        ],
+        "blocking_issues": []
+      },
+      "cptcity_cmocean_tempo": {
+        "palette_id": "cptcity_cmocean_tempo",
+        "score": 80.014,
+        "metrics": {
+          "lightness_min": 12.321,
+          "lightness_max": 97.513,
+          "lightness_span": 85.191,
+          "lightness_monotonicity": 1.0,
+          "dark_fraction": 0.0,
+          "near_white_fraction": 0.016,
+          "step_smoothness": 0.898,
+          "endpoint_delta_e": 90.003,
+          "focus_alignment": 0.0
+        },
+        "warnings": [
+          "Palette direction weakly supports high-focus emphasis."
+        ],
+        "blocking_issues": []
+      },
+      "cptcity_fc_batlow": {
+        "palette_id": "cptcity_fc_batlow",
+        "score": 95.635,
+        "metrics": {
+          "lightness_min": 12.159,
+          "lightness_max": 87.252,
+          "lightness_span": 75.093,
+          "lightness_monotonicity": 1.0,
+          "dark_fraction": 0.0,
+          "near_white_fraction": 0.0,
+          "step_smoothness": 0.902,
+          "endpoint_delta_e": 78.964,
+          "focus_alignment": 0.951
+        },
+        "warnings": [],
+        "blocking_issues": []
+      },
+      "cptcity_fc_batlowk": {
+        "palette_id": "cptcity_fc_batlowk",
+        "score": 90.106,
+        "metrics": {
+          "lightness_min": 1.412,
+          "lightness_max": 87.199,
+          "lightness_span": 85.788,
+          "lightness_monotonicity": 1.0,
+          "dark_fraction": 0.078,
+          "near_white_fraction": 0.0,
+          "step_smoothness": 0.917,
+          "endpoint_delta_e": 90.084,
+          "focus_alignment": 1.0
+        },
+        "warnings": [
+          "The low endpoint is effectively black and may dominate large background areas."
+        ],
+        "blocking_issues": []
+      }
+    }
+  },
+  "rendering_quality": {
+    "schema_version": "0.3",
+    "responsibility": "rendering only",
+    "configuration": {
+      "name": "scientific_paper_v03",
+      "resampling": "linear",
+      "resampling_factor": 4,
+      "projection": "M13.6c",
+      "figure_width_cm": 13.6,
+      "coastline_pen": "0.30p,gray25",
+      "border_pen": "1/0.18p,gray60",
+      "frame_pen": "0.45p,gray30",
+      "tick_pen": "0.32p,gray35",
+      "title_font": "11p,Helvetica-Bold,gray10",
+      "label_font": "8.5p,Helvetica,gray15",
+      "annotation_font": "7.5p,Helvetica,gray20",
+      "title_offset": "4p",
+      "longitude_annotation_interval": 5.0,
+      "latitude_annotation_interval": 5.0,
+      "colorbar_width": "9.6c",
+      "colorbar_height": "0.20c",
+      "colorbar_offset": [
+        "0c",
+        "0.55c"
+      ],
+      "colorbar_annotation_font": "6.6p,Helvetica,gray20",
+      "colorbar_label_font": "8.2p,Helvetica,gray15",
+      "grdimage_interpolation": "b",
+      "dpi": 300,
+      "crop": true,
+      "anti_alias": true
+    },
+    "grid_provenance": {
+      "analysis_grid": "original data",
+      "render_grid": "visualization only",
+      "analysis_shape": [
+        121,
+        121
+      ],
+      "render_shape": [
+        481,
+        481
+      ],
+      "resampling": "linear",
+      "resampling_factor": 4,
+      "scientific_values_modified": false,
+      "used_for_analysis": false
+    },
+    "shared_region": [
+      100.0,
+      130.0,
+      20.0,
+      50.0
+    ],
+    "colorbar_semantics": {
+      "width_scaling": "proportional to actual numeric intervals",
+      "annotations": "up to five real CPT values",
+      "equal_size_segments": false
+    }
+  },
+  "shared_range": {
+    "range_strategy": "high_focus_both_spatial_anomalies_preserved",
+    "display_min": 7.201736394271731,
+    "display_max": 7.992715479541617,
+    "breakpoints": [
+      7.201736394271731,
+      7.646909216792635,
+      7.6509949565671995,
+      7.992715479541617
+    ],
+    "color_positions": [
+      0.0,
+      0.32,
+      0.52,
+      1.0
+    ],
+    "quantiles": {
+      "q01": 7.237273087157866,
+      "q05": 7.355737200649102,
+      "q10": 7.459841711082478,
+      "q25": 7.603844453742425,
+      "q50": 7.646909216792635,
+      "q75": 7.6509949565671995,
+      "q90": 7.75563515054931,
+      "q95": 7.844446191634317,
+      "q99": 7.9561360271603485
+    },
+    "data_min": 7.201736394271731,
+    "data_max": 7.992715479541617,
+    "robust_min": 7.201736394271731,
+    "robust_max": 7.992715479541617,
+    "focus_interval": [
+      7.6509949565671995,
+      7.992715479541617
+    ],
+    "clipped_low_count": 0,
+    "clipped_high_count": 0,
+    "critical_value": null,
+    "all_anomaly_influence": {
+      "high": {
+        "used": true,
+        "type": "high",
+        "coherent_region_count": 1,
+        "region_ids": [
+          "H1"
+        ],
+        "largest_region_cells": 1275,
+        "extreme_value": 7.992715479541617,
+        "reason": "Spatially coherent anomaly region detected; its extreme value is preserved."
+      },
+      "low": {
+        "used": true,
+        "type": "low",
+        "coherent_region_count": 1,
+        "region_ids": [
+          "L1"
+        ],
+        "largest_region_cells": 2073,
+        "extreme_value": 7.201736394271731,
+        "reason": "Spatially coherent anomaly region detected; its extreme value is preserved."
+      }
+    }
+  },
+  "candidates": [
+    {
+      "candidate_id": "Candidate A",
+      "palette_id": "viridis",
+      "palette_name": "viridis",
+      "palette_score": 88.0,
+      "palette_quality_score": 96.845,
+      "palette_combined_score": 100.08,
+      "palette_diversity_adjusted_score": 100.08,
+      "palette_max_similarity_to_selected": 0.0,
+      "palette_quality_metrics": {
+        "lightness_min": 14.95,
+        "lightness_max": 90.899,
+        "lightness_span": 75.949,
+        "lightness_monotonicity": 1.0,
+        "dark_fraction": 0.0,
+        "near_white_fraction": 0.0,
+        "step_smoothness": 0.865,
+        "endpoint_delta_e": 148.969,
+        "focus_alignment": 0.959
+      },
+      "palette_quality_warnings": [],
+      "palette_selection_reason": "palette_type=sequential matches the data structure；supports continuous data；supports high-focus rendering；high anomaly is spatially coherent",
+      "palette_evidence": [
+        {
+          "evidence_id": "rule-c07",
+          "source": "scientific_variable_color_rule",
+          "source_sheet": "科学变量色彩规则",
+          "source_row": 10,
+          "selection_reason": "若存在阈值，阈值需用等值线而非突变彩虹"
+        },
+        {
+          "evidence_id": "rule-c11",
+          "source": "scientific_variable_color_rule",
+          "source_sheet": "科学变量色彩规则",
+          "source_row": 14,
+          "selection_reason": "单事件类别和密度不能共用同一色带"
+        }
+      ],
+      "palette_input_type": "matplotlib_name",
+      "range_strategy": "high_focus_both_spatial_anomalies_preserved",
+      "display_min": 7.201736394271731,
+      "display_max": 7.992715479541617,
+      "breakpoints": [
+        7.201736394271731,
+        7.646909216792635,
+        7.6509949565671995,
+        7.992715479541617
+      ],
+      "color_positions": [
+        0.0,
+        0.32,
+        0.52,
+        1.0
+      ],
+      "figure_path": "<project>/outputs/palette_benchmark/velocity/extended/candidate_A_viridis.png",
+      "cpt_path": "<project>/outputs/palette_benchmark/velocity/extended/candidate_A_viridis.cpt",
+      "render_cpt_path": "<project>/outputs/palette_benchmark/velocity/extended/candidate_A_viridis_render.cpt",
+      "rendering_signature": {
+        "schema_version": "0.3",
+        "responsibility": "rendering only",
+        "configuration": {
+          "name": "scientific_paper_v03",
+          "resampling": "linear",
+          "resampling_factor": 4,
+          "projection": "M13.6c",
+          "figure_width_cm": 13.6,
+          "coastline_pen": "0.30p,gray25",
+          "border_pen": "1/0.18p,gray60",
+          "frame_pen": "0.45p,gray30",
+          "tick_pen": "0.32p,gray35",
+          "title_font": "11p,Helvetica-Bold,gray10",
+          "label_font": "8.5p,Helvetica,gray15",
+          "annotation_font": "7.5p,Helvetica,gray20",
+          "title_offset": "4p",
+          "longitude_annotation_interval": 5.0,
+          "latitude_annotation_interval": 5.0,
+          "colorbar_width": "9.6c",
+          "colorbar_height": "0.20c",
+          "colorbar_offset": [
+            "0c",
+            "0.55c"
+          ],
+          "colorbar_annotation_font": "6.6p,Helvetica,gray20",
+          "colorbar_label_font": "8.2p,Helvetica,gray15",
+          "grdimage_interpolation": "b",
+          "dpi": 300,
+          "crop": true,
+          "anti_alias": true
+        },
+        "grid_provenance": {
+          "analysis_grid": "original data",
+          "render_grid": "visualization only",
+          "analysis_shape": [
+            121,
+            121
+          ],
+          "render_shape": [
+            481,
+            481
+          ],
+          "resampling": "linear",
+          "resampling_factor": 4,
+          "scientific_values_modified": false,
+          "used_for_analysis": false
+        },
+        "shared_region": [
+          100.0,
+          130.0,
+          20.0,
+          50.0
+        ],
+        "colorbar_semantics": {
+          "width_scaling": "proportional to actual numeric intervals",
+          "annotations": "up to five real CPT values",
+          "equal_size_segments": false
+        }
+      }
+    },
+    {
+      "candidate_id": "Candidate B",
+      "palette_id": "cptcity_cmocean_solar",
+      "palette_name": "solar",
+      "palette_score": 87.0,
+      "palette_quality_score": 98.191,
+      "palette_combined_score": 99.686,
+      "palette_diversity_adjusted_score": 89.894,
+      "palette_max_similarity_to_selected": 0.306,
+      "palette_quality_metrics": {
+        "lightness_min": 11.066,
+        "lightness_max": 94.639,
+        "lightness_span": 83.573,
+        "lightness_monotonicity": 1.0,
+        "dark_fraction": 0.016,
+        "near_white_fraction": 0.0,
+        "step_smoothness": 0.915,
+        "endpoint_delta_e": 120.395,
+        "focus_alignment": 1.0
+      },
+      "palette_quality_warnings": [],
+      "palette_selection_reason": "palette_type=sequential matches the data structure；supports continuous data；supports high-focus rendering；high anomaly is spatially coherent",
+      "palette_evidence": [],
+      "palette_input_type": "cpt_city_samples",
+      "range_strategy": "high_focus_both_spatial_anomalies_preserved",
+      "display_min": 7.201736394271731,
+      "display_max": 7.992715479541617,
+      "breakpoints": [
+        7.201736394271731,
+        7.646909216792635,
+        7.6509949565671995,
+        7.992715479541617
+      ],
+      "color_positions": [
+        0.0,
+        0.32,
+        0.52,
+        1.0
+      ],
+      "figure_path": "<project>/outputs/palette_benchmark/velocity/extended/candidate_B_cptcity_cmocean_solar.png",
+      "cpt_path": "<project>/outputs/palette_benchmark/velocity/extended/candidate_B_cptcity_cmocean_solar.cpt",
+      "render_cpt_path": "<project>/outputs/palette_benchmark/velocity/extended/candidate_B_cptcity_cmocean_solar_render.cpt",
+      "rendering_signature": {
+        "schema_version": "0.3",
+        "responsibility": "rendering only",
+        "configuration": {
+          "name": "scientific_paper_v03",
+          "resampling": "linear",
+          "resampling_factor": 4,
+          "projection": "M13.6c",
+          "figure_width_cm": 13.6,
+          "coastline_pen": "0.30p,gray25",
+          "border_pen": "1/0.18p,gray60",
+          "frame_pen": "0.45p,gray30",
+          "tick_pen": "0.32p,gray35",
+          "title_font": "11p,Helvetica-Bold,gray10",
+          "label_font": "8.5p,Helvetica,gray15",
+          "annotation_font": "7.5p,Helvetica,gray20",
+          "title_offset": "4p",
+          "longitude_annotation_interval": 5.0,
+          "latitude_annotation_interval": 5.0,
+          "colorbar_width": "9.6c",
+          "colorbar_height": "0.20c",
+          "colorbar_offset": [
+            "0c",
+            "0.55c"
+          ],
+          "colorbar_annotation_font": "6.6p,Helvetica,gray20",
+          "colorbar_label_font": "8.2p,Helvetica,gray15",
+          "grdimage_interpolation": "b",
+          "dpi": 300,
+          "crop": true,
+          "anti_alias": true
+        },
+        "grid_provenance": {
+          "analysis_grid": "original data",
+          "render_grid": "visualization only",
+          "analysis_shape": [
+            121,
+            121
+          ],
+          "render_shape": [
+            481,
+            481
+          ],
+          "resampling": "linear",
+          "resampling_factor": 4,
+          "scientific_values_modified": false,
+          "used_for_analysis": false
+        },
+        "shared_region": [
+          100.0,
+          130.0,
+          20.0,
+          50.0
+        ],
+        "colorbar_semantics": {
+          "width_scaling": "proportional to actual numeric intervals",
+          "annotations": "up to five real CPT values",
+          "equal_size_segments": false
+        }
+      }
+    },
+    {
+      "candidate_id": "Candidate C",
+      "palette_id": "batlow",
+      "palette_name": "batlow",
+      "palette_score": 88.0,
+      "palette_quality_score": 95.635,
+      "palette_combined_score": 99.536,
+      "palette_diversity_adjusted_score": 88.253,
+      "palette_max_similarity_to_selected": 0.3526,
+      "palette_quality_metrics": {
+        "lightness_min": 12.159,
+        "lightness_max": 87.252,
+        "lightness_span": 75.093,
+        "lightness_monotonicity": 1.0,
+        "dark_fraction": 0.0,
+        "near_white_fraction": 0.0,
+        "step_smoothness": 0.902,
+        "endpoint_delta_e": 78.964,
+        "focus_alignment": 0.951
+      },
+      "palette_quality_warnings": [],
+      "palette_selection_reason": "palette_type=sequential matches the data structure；supports continuous data；supports high-focus rendering；high anomaly is spatially coherent",
+      "palette_evidence": [
+        {
+          "evidence_id": "rule-c02",
+          "source": "scientific_variable_color_rule",
+          "source_sheet": "科学变量色彩规则",
+          "source_row": 5,
+          "selection_reason": "自然地形色仅用于地形语义，不用于任意变量"
+        },
+        {
+          "evidence_id": "rule-c06",
+          "source": "scientific_variable_color_rule",
+          "source_sheet": "科学变量色彩规则",
+          "source_row": 9,
+          "selection_reason": "跨面板同一时间变量必须同方向同范围"
+        },
+        {
+          "evidence_id": "figure-p05_f01",
+          "source": "paper_figure_color_analysis",
+          "source_sheet": "配色深度分析",
+          "source_row": 10,
+          "figure_id": "P05-F01",
+          "doi": "10.1038/s41586-025-08701-z",
+          "selection_reason": "熔体用cividis；温度用inferno；FeO用batlow；每行固定范围并标单位"
+        }
+      ],
+      "palette_input_type": "cmcrameri_name",
+      "range_strategy": "high_focus_both_spatial_anomalies_preserved",
+      "display_min": 7.201736394271731,
+      "display_max": 7.992715479541617,
+      "breakpoints": [
+        7.201736394271731,
+        7.646909216792635,
+        7.6509949565671995,
+        7.992715479541617
+      ],
+      "color_positions": [
+        0.0,
+        0.32,
+        0.52,
+        1.0
+      ],
+      "figure_path": "<project>/outputs/palette_benchmark/velocity/extended/candidate_C_batlow.png",
+      "cpt_path": "<project>/outputs/palette_benchmark/velocity/extended/candidate_C_batlow.cpt",
+      "render_cpt_path": "<project>/outputs/palette_benchmark/velocity/extended/candidate_C_batlow_render.cpt",
+      "rendering_signature": {
+        "schema_version": "0.3",
+        "responsibility": "rendering only",
+        "configuration": {
+          "name": "scientific_paper_v03",
+          "resampling": "linear",
+          "resampling_factor": 4,
+          "projection": "M13.6c",
+          "figure_width_cm": 13.6,
+          "coastline_pen": "0.30p,gray25",
+          "border_pen": "1/0.18p,gray60",
+          "frame_pen": "0.45p,gray30",
+          "tick_pen": "0.32p,gray35",
+          "title_font": "11p,Helvetica-Bold,gray10",
+          "label_font": "8.5p,Helvetica,gray15",
+          "annotation_font": "7.5p,Helvetica,gray20",
+          "title_offset": "4p",
+          "longitude_annotation_interval": 5.0,
+          "latitude_annotation_interval": 5.0,
+          "colorbar_width": "9.6c",
+          "colorbar_height": "0.20c",
+          "colorbar_offset": [
+            "0c",
+            "0.55c"
+          ],
+          "colorbar_annotation_font": "6.6p,Helvetica,gray20",
+          "colorbar_label_font": "8.2p,Helvetica,gray15",
+          "grdimage_interpolation": "b",
+          "dpi": 300,
+          "crop": true,
+          "anti_alias": true
+        },
+        "grid_provenance": {
+          "analysis_grid": "original data",
+          "render_grid": "visualization only",
+          "analysis_shape": [
+            121,
+            121
+          ],
+          "render_shape": [
+            481,
+            481
+          ],
+          "resampling": "linear",
+          "resampling_factor": 4,
+          "scientific_values_modified": false,
+          "used_for_analysis": false
+        },
+        "shared_region": [
+          100.0,
+          130.0,
+          20.0,
+          50.0
+        ],
+        "colorbar_semantics": {
+          "width_scaling": "proportional to actual numeric intervals",
+          "annotations": "up to five real CPT values",
+          "equal_size_segments": false
+        }
+      }
+    }
+  ],
+  "palette_quality_report_path": "<project>/outputs/palette_benchmark/velocity/extended/palette_quality_report.json",
+  "palette_preview_path": "<project>/outputs/palette_benchmark/velocity/extended/palette_comparison.png",
+  "rendering_config_path": "<project>/outputs/palette_benchmark/velocity/extended/rendering_config.json"
+}

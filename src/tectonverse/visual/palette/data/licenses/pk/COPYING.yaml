@@ -1,0 +1,16 @@
+---
+copying:
+  author:
+  - name: Peter Kovesi
+    href: https://peterkovesi.com/projects/
+  licence:
+    informal: CC BY 4.0
+    year:
+    - 2024
+    text:
+      href: https://creativecommons.org/licenses/by/4.0/
+  src:
+    format: GMT color-palette (cpt)
+    link:
+    - href: https://colorcet.com/
+      content: ColorCET page

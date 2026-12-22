@@ -1,0 +1,31 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+# Generated outputs and caches
+outputs/
+.gmt/
+.matplotlib/
+.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.DS_Store
+.coverage
+htmlcov/
+.netlify/
+node_modules/
+website/.next/
+website/.vinext/
+website/.wrangler/
+website/.pnpm-store/
+website/netlify-dist/
+*.tsbuildinfo

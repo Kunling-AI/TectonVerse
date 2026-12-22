@@ -1,5 +1,6 @@
 from pathlib import Path
 
+import numpy as np
 import pygmt
 
 import tectonverse as tecton
@@ -74,6 +75,8 @@ ds = data.data
 
 variable = task_spec["variable"]
 depth = task_spec["depth_km"]
+focus = task_spec.get("focus", "none")
+style = task_spec.get("style", "auto")
 
 if variable not in ds.data_vars:
     raise ValueError(
@@ -81,32 +84,29 @@ if variable not in ds.data_vars:
         f"Available variables: {list(ds.data_vars)}"
     )
 
-field = (
+selected = (
     ds[variable]
     .sel(
         depth=depth,
         method="nearest",
-    )
-    .transpose(
-        "latitude",
-        "longitude",
     )
 )
 
+field = selected.transpose(
+    "latitude",
+    "longitude",
+)
+
 actual_depth = float(
-    ds[variable]
-    .sel(
-        depth=depth,
-        method="nearest",
-    )
-    .coords["depth"]
-    .values
+    selected.coords["depth"].values
 )
 
 print("\n=== Data Selection ===")
 print("Variable selected by AI:", variable)
 print("Requested depth:", depth, "km")
 print("Actual depth used:", actual_depth, "km")
+print("Focus selected by AI:", focus)
+print("Style selected by AI:", style)
 
 
 # ============================================================
@@ -138,106 +138,183 @@ recommendation = recommend_palette(
     profile
 )
 
+palette_type = recommendation["palette_type"]
+
 print("\n=== Scientific Style Recommendation ===")
-
-print(
-    "Palette type:",
-    recommendation["palette_type"],
-)
-
-print(
-    "Candidates:",
-    recommendation["candidates"],
-)
-
-print(
-    "Reason:",
-    recommendation["reason"],
-)
+print("Palette type:", palette_type)
+print("Candidates:", recommendation["candidates"])
+print("Reason:", recommendation["reason"])
 
 
 # ============================================================
-# 8. Select renderer palette
+# 8. Style presets
 # ============================================================
 
-recommended_palette = (
-    recommendation["candidates"][0]
-)
+STYLE_PRESETS = {
+    "nature_like": {
+        "sequential_palette": "batlow",
+        "diverging_palette": "vik",
+        "title_template": "{variable_cap}, {depth:g} km",
+        "colorbar_template": "{variable_cap} ({unit})",
+        "note": (
+            "Nature-like preset: restrained scientific palette, "
+            "concise title, and clean presentation."
+        ),
+    },
 
-palette_map = {
-    "cns_warm": "batlow",
-    "cns_cool": "batlow",
-    "batlow": "batlow",
+    "cns_like": {
+        "sequential_palette": "batlow",
+        "diverging_palette": "vik",
+        "title_template": "{variable_cap} at {depth:g} km Depth",
+        "colorbar_template": "{variable_cap} ({unit})",
+        "note": (
+            "CNS-like preset: standard scientific map title and "
+            "journal-style presentation."
+        ),
+    },
 
-    "cns_blue_red": "vik",
-    "cns_cool_warm": "vik",
-    "vik": "vik",
+    "neutral": {
+        "sequential_palette": "batlow",
+        "diverging_palette": "vik",
+        "title_template": "{variable_cap} at {depth:g} km Depth",
+        "colorbar_template": "{variable_cap} ({unit})",
+        "note": (
+            "Neutral preset: default TectonVerse visualization style."
+        ),
+    },
 }
 
-pygmt_palette = palette_map.get(
-    recommended_palette,
-    "batlow",
+style_preset = STYLE_PRESETS.get(
+    style,
+    STYLE_PRESETS["neutral"],
 )
 
+print("\n=== Style Preset ===")
+print("Style:", style)
+print("Preset note:", style_preset["note"])
+
+
+# ============================================================
+# 9. Style-aware palette selection
+# ============================================================
+
+if palette_type == "sequential":
+    pygmt_palette = style_preset["sequential_palette"]
+
+elif palette_type == "diverging":
+    pygmt_palette = style_preset["diverging_palette"]
+
+else:
+    pygmt_palette = "batlow"
+
 print("\n=== Palette Selection ===")
-print("Recommended palette:", recommended_palette)
-print("GMT base palette:", pygmt_palette)
+print("Style-driven GMT palette:", pygmt_palette)
 
 
 # ============================================================
-# 9. Dynamic CPT
+# 10. Focus-aware range control
 # ============================================================
 
-data_min = profile["min"]
-data_max = profile["max"]
+values = field.values
+valid_values = values[np.isfinite(values)]
 
-data_range = data_max - data_min
-margin = data_range * 0.01
+data_min = float(np.min(valid_values))
+data_max = float(np.max(valid_values))
+
+q25 = float(np.percentile(valid_values, 25))
+q50 = float(np.percentile(valid_values, 50))
+q75 = float(np.percentile(valid_values, 75))
+q90 = float(np.percentile(valid_values, 90))
+
+cpt_min = data_min
+cpt_max = data_max
+
+focus_note = "No special focus adjustment applied."
+
+if focus == "high_temperature_anomaly":
+    cpt_min = q25
+    cpt_max = data_max
+    focus_note = (
+        "High-temperature focus detected. "
+        "CPT lower bound shifted to the 25th percentile "
+        "to increase contrast in the upper-value range."
+    )
+
+elif focus == "low_temperature_anomaly":
+    cpt_min = data_min
+    cpt_max = q75
+    focus_note = (
+        "Low-temperature focus detected. "
+        "CPT upper bound shifted to the 75th percentile "
+        "to increase contrast in the lower-value range."
+    )
+
+elif focus == "high_values":
+    cpt_min = q25
+    cpt_max = data_max
+    focus_note = "High-value focus detected."
+
+elif focus == "low_values":
+    cpt_min = data_min
+    cpt_max = q75
+    focus_note = "Low-value focus detected."
+
+print("\n=== Focus-Aware Visualization ===")
+print(f"Focus: {focus}")
+print(f"Q25: {q25:.2f}")
+print(f"Median: {q50:.2f}")
+print(f"Q75: {q75:.2f}")
+print(f"Q90: {q90:.2f}")
+print(f"CPT range: {cpt_min:.2f} - {cpt_max:.2f}")
+print("Decision:", focus_note)
+
+
+# ============================================================
+# 11. Build dynamic CPT
+# ============================================================
 
 CPT_PATH = (
     OUTPUT_DIR
-    / "ai_temperature.cpt"
+    / "ai_temperature_focus_style.cpt"
 )
 
 OUTPUT_PATH = (
     OUTPUT_DIR
-    / "ai_temperature_map.png"
+    / "ai_temperature_focus_style_map.png"
 )
 
 pygmt.makecpt(
     cmap=pygmt_palette,
     series=[
-        data_min - margin,
-        data_max + margin,
+        cpt_min,
+        cpt_max,
     ],
     output=str(CPT_PATH),
 )
 
-print("\n=== Dynamic CPT ===")
-print(
-    f"Range: {data_min:.2f} - "
-    f"{data_max:.2f} {unit}"
+
+# ============================================================
+# 12. Generate title and colorbar label
+# ============================================================
+
+variable_cap = variable.capitalize()
+
+if unit:
+    colorbar_label = style_preset["colorbar_template"].format(
+        variable_cap=variable_cap,
+        unit=unit,
+    )
+else:
+    colorbar_label = variable_cap
+
+title = style_preset["title_template"].format(
+    variable_cap=variable_cap,
+    depth=actual_depth,
 )
 
 
 # ============================================================
-# 10. Generate title from AI-selected task
-# ============================================================
-
-title = (
-    f"{variable.capitalize()} "
-    f"at {actual_depth:g} km Depth"
-)
-
-colorbar_label = (
-    f"{variable.capitalize()} ({unit})"
-    if unit
-    else variable.capitalize()
-)
-
-
-# ============================================================
-# 11. Plot
+# 13. Plot
 # ============================================================
 
 tecton.plot_map(
@@ -246,15 +323,15 @@ tecton.plot_map(
     output_path=str(OUTPUT_PATH),
     title=title,
     colorbar_label=colorbar_label,
+    style=style,
 )
 
 
 # ============================================================
-# 12. Final summary
+# 14. Final workflow summary
 # ============================================================
 
 print("\n=== AI Visualization Workflow ===")
-
 print("Natural language")
 print("↓")
 print("LLM TaskSpec")
@@ -263,9 +340,11 @@ print(f"{variable} @ {actual_depth:g} km")
 print("↓")
 print("DataProfiler")
 print("↓")
-print(
-    recommendation["palette_type"]
-)
+print(f"Palette type: {palette_type}")
+print("↓")
+print(f"Focus control: {focus}")
+print("↓")
+print(f"Style preset: {style}")
 print("↓")
 print("Dynamic CPT")
 print("↓")

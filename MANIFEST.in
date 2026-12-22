@@ -1,0 +1,11 @@
+include app.py
+include environment*.yml packages.txt Dockerfile PUBLIC_DEPLOYMENT.md
+include CITATION.cff CHANGELOG.md CONTRIBUTING.md SECURITY.md LICENSE_STATUS.md THIRD_PARTY_NOTICES.md
+recursive-include sample_data *.nc *.csv *.vtk *.h5 *.py *.md *.json
+recursive-include docs *.md *.json *.txt
+recursive-include scripts *.py
+recursive-include tests *.py *.json *.md
+recursive-include src/tectonverse/visual *.json *.json.gz *.yaml
+global-exclude *.py[cod]
+prune outputs
+prune website

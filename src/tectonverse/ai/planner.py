@@ -1,9 +1,7 @@
 import json
+import os
 
 from openai import OpenAI
-
-
-client = OpenAI()
 
 
 SYSTEM_PROMPT = """
@@ -91,9 +89,37 @@ Output:
 """
 
 
+def _validate_api_key(api_key: str | None) -> str:
+    """Validate the API key before it becomes an HTTP Authorization header."""
+    value = (api_key or "").strip()
+    if not value:
+        raise RuntimeError(
+            "OPENAI_API_KEY is not set. In the terminal, export your real API key "
+            "and restart Streamlit."
+        )
+    try:
+        value.encode("ascii")
+    except UnicodeEncodeError as exc:
+        raise RuntimeError(
+            "OPENAI_API_KEY contains non-ASCII characters. Do not use the Chinese "
+            "placeholder '你的 OpenAI API Key'; replace it with your real API key "
+            "and restart Streamlit."
+        ) from exc
+
+    lowered = value.lower()
+    placeholders = ("your api", "your_api", "replace-me", "example")
+    if any(placeholder in lowered for placeholder in placeholders):
+        raise RuntimeError(
+            "OPENAI_API_KEY is still a placeholder. Replace it with your real API "
+            "key and restart Streamlit."
+        )
+    return value
+
+
 def plan_task(user_request):
+    client = OpenAI(api_key=_validate_api_key(os.getenv("OPENAI_API_KEY")))
     response = client.responses.create(
-        model="gpt-6-luna",
+        model=os.getenv("OPENAI_MODEL", "gpt-6-luna"),
         instructions=SYSTEM_PROMPT,
         input=user_request,
     )

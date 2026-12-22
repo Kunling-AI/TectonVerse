@@ -1,0 +1,23 @@
+---
+copying:
+  author:
+  - href: https://www.soest.hawaii.edu/pwessel/
+    name: Paul Wessel
+    org: SOEST
+  - name: Walter Smith
+    org: NOAA
+  - name: Andreas Trawoeger
+  licence:
+    informal: GPLv2
+    year:
+    - 2004
+    - 2010
+    text:
+      href: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+  src:
+    format: GMT cpt
+    link:
+    - href: https://www.generic-mapping-tools.org/download/
+      content: GMT downloads
+    remark:
+    - Files included in the GMT distribution

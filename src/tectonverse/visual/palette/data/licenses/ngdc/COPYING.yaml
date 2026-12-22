@@ -1,0 +1,32 @@
+---
+copying:
+  author:
+  - name: Lester M. Anderson
+    org: CASP, UK
+  - name: Jesse Varner
+    org: NOAA/NGDC
+  - name: Elliot Lim
+    org: NOAA/NGDC
+  - name: Greg Reed
+    org: Australian Ocean Data Centre Joint Facility
+  licence:
+    informal: GPLv2
+    year:
+    - 2009
+    text:
+      href: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+  src:
+    format: GMT colour palette (cpt)
+    link:
+    - href: https://www.ncei.noaa.gov/products/etopo-global-relief-model
+      content: NGDC global relief data site
+    - href: https://www.africanmarineatlas.org/
+      content: African Marine Atlas
+    remark:
+    - |-
+      Derived from GMT_globe and GMT_haxby which are licensed
+      under the GPL.
+    - |-
+      ETOPO1.cpt contributed to the archive by Jesse Varner,
+      Feb 2009; ETOPO1-Reed.cpt contributed to the archive
+      by Greg Reed, April 2012
